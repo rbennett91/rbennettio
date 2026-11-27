@@ -40,9 +40,7 @@ class Order(models.Model):
         ordering = ["-due_date"]
 
     def __str__(self):
-        return "{} {} - {}".format(
-            self.customer.first_name, self.customer.last_name, self.racket.model
-        )
+        return f"{self.customer.first_name} {self.customer.last_name} - {self.racket.model}"
 
 
 class Racket(models.Model):
@@ -57,7 +55,7 @@ class Racket(models.Model):
     cross_holes_tied = models.CharField(max_length=20)
 
     def __str__(self):
-        return "{} {}".format(self.brand, self.model)
+        return f"{self.brand} {self.model}"
 
     class Meta:
         constraints = [
@@ -72,7 +70,7 @@ class String(models.Model):
     name = models.CharField(max_length=100)
 
     def __str__(self):
-        return "{} {}".format(self.brand, self.name)
+        return f"{self.brand} {self.name}"
 
     class Meta:
         constraints = [
@@ -88,7 +86,7 @@ class Customer(models.Model):
     email_address = models.CharField(max_length=254, blank=True)
 
     def __str__(self):
-        return "{} {}".format(self.first_name, self.last_name)
+        return f"{self.first_name} {self.last_name}"
 
     class Meta:
         constraints = [

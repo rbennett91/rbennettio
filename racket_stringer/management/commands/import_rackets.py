@@ -13,7 +13,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # thank you, KLIPPER USA
-        base_url = "https://klipperusa.com/pages/{url_ending}"
+        base_url = "https://klipperusa.com/pages"
 
         racket_manufacturers = [
             {
@@ -44,7 +44,7 @@ class Command(BaseCommand):
 
         for racket_manufacturer in racket_manufacturers:
             response = requests.get(
-                base_url.format(url_ending=racket_manufacturer["url_ending"]),
+                f"{base_url}/{racket_manufacturer['url_ending']}",
             )
             response.raise_for_status()
 
