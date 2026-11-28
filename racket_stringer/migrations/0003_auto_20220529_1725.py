@@ -31,7 +31,6 @@ def add_initial_strings(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("racket_stringer", "0002_auto_20220515_2104"),
     ]
