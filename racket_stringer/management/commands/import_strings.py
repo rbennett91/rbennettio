@@ -45,7 +45,7 @@ class Command(BaseCommand):
             "zmaterial": "all",
             "sort1": "brand",
             "sort2": "",
-            "sort2": "",
+            "sort3": "",
             "sort4": "",
             "sort5": "",
         }
@@ -62,8 +62,7 @@ class Command(BaseCommand):
         if not strings:
             self.stdout.write(
                 self.style.WARNING(
-                    "Warning: no strings scraped. HTML of source site may "
-                    "have changed."
+                    "Warning: no strings scraped. HTML of source site may have changed."
                 )
             )
             return

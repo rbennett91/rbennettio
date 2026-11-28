@@ -26,9 +26,7 @@ urlpatterns = [
         views.DeleteOrder.as_view(),
         name="delete_order",
     ),
-    path(
-        "new_customer", views.NewCustomer.as_view(), name="new_customer"
-    ),
+    path("new_customer", views.NewCustomer.as_view(), name="new_customer"),
     path("new_string", views.NewString.as_view(), name="new_string"),
     path("search_rackets", views.search_rackets, name="search_rackets"),
     path("search_strings", views.search_strings, name="search_strings"),

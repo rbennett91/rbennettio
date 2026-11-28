@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('racket_stringer', '0003_auto_20220529_1725'),
+        ("racket_stringer", "0003_auto_20220529_1725"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='order',
-            options={'ordering': ['-due_date']},
+            name="order",
+            options={"ordering": ["-due_date"]},
         ),
     ]

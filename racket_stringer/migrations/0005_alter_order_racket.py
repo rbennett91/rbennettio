@@ -5,15 +5,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('racket_stringer', '0004_alter_order_options'),
+        ("racket_stringer", "0004_alter_order_options"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='order',
-            name='racket',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='racket_stringer.racket'),
+            model_name="order",
+            name="racket",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="racket_stringer.racket"
+            ),
         ),
     ]
