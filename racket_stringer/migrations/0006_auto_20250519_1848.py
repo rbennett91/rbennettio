@@ -11,7 +11,7 @@ def load_racket_data(apps, schema_editor):
     Load racket data from rackets.csv into the Racket model.
     Skip any records that would violate unique constraints.
     """
-    Racket = apps.get_model('racket_stringer', 'Racket')
+    Racket = apps.get_model("racket_stringer", "Racket")
 
     # Get the directory of this migration file
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -19,9 +19,9 @@ def load_racket_data(apps, schema_editor):
     base_dir = os.path.dirname(current_dir)
 
     # Define path to rackets CSV file
-    rackets_file = os.path.join(base_dir, 'initial_data', 'rackets.csv')
+    rackets_file = os.path.join(base_dir, "initial_data", "rackets.csv")
 
-    with open(rackets_file, newline='') as csvfile:
+    with open(rackets_file, newline="") as csvfile:
         reader = csv.DictReader(csvfile)
         rackets_to_create = [Racket(**row) for row in reader]
 
@@ -35,7 +35,7 @@ def load_string_data(apps, schema_editor):
     Load string data from strings.csv into the String model.
     Skip any records that would violate unique constraints.
     """
-    String = apps.get_model('racket_stringer', 'String')
+    String = apps.get_model("racket_stringer", "String")
 
     # Get the directory of this migration file
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -43,9 +43,9 @@ def load_string_data(apps, schema_editor):
     base_dir = os.path.dirname(current_dir)
 
     # Define path to strings CSV file
-    strings_file = os.path.join(base_dir, 'initial_data', 'strings.csv')
+    strings_file = os.path.join(base_dir, "initial_data", "strings.csv")
 
-    with open(strings_file, newline='') as csvfile:
+    with open(strings_file, newline="") as csvfile:
         reader = csv.DictReader(csvfile)
         strings_to_create = [String(**row) for row in reader]
 
@@ -55,9 +55,8 @@ def load_string_data(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('racket_stringer', '0005_alter_order_racket'),
+        ("racket_stringer", "0005_alter_order_racket"),
     ]
 
     operations = [

@@ -5,4 +5,4 @@ def home(request):
     """
     View function for the homepage
     """
-    return render(request, 'rbennettio/home.html')
+    return render(request, "rbennettio/home.html")
