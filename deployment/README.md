@@ -22,7 +22,7 @@ This document describes the production deployment of the rbennettio Django appli
 - **Storage**: Private S3 bucket for SQLite database backups with versioning and lifecycle management
 - **DNS**: Route53 for domain management
 - **Security**:
-  - EC2 Security Group allowing HTTP (80) and HTTPS (443) inbound traffic
+  - EC2 Security Group allowing HTTP (80) and HTTPS (443) inbound from anywhere, and SSH (22) from a single admin IP
   - IAM role with S3 access permissions attached to EC2 instance
 - **SSL**: Let's Encrypt certificates managed via Certbot
 
@@ -39,7 +39,7 @@ This document describes the production deployment of the rbennettio Django appli
 
 ### AWS Setup
 
-1. **Security Group**: Create an EC2 security group that allows inbound HTTP and HTTPS
+1. **Security Group**: Create an EC2 security group that allows inbound HTTP and HTTPS from anywhere, and SSH only from your own IP from anywhere, and SSH only from your own IP
 2. **S3 Bucket**: Create a private bucket for database backups with:
    - Versioning enabled
    - Lifecycle policy to delete old backups
