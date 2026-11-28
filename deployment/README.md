@@ -129,8 +129,11 @@ uv run python3 manage.py import_strings
 
 ### 7. Start uWSGI Application Server
 
+uWSGI runs as the `rbennettio-uwsgi` systemd service, which cloud-init enables at boot. Start it the first time as ec2-user (`exit` out of the django user):
+
 ```bash
-uv run uwsgi --ini deployment/django_rbennettio.ini
+sudo systemctl start rbennettio-uwsgi
+sudo systemctl status rbennettio-uwsgi
 ```
 
 ### Configure DNS
@@ -154,6 +157,14 @@ This will:
 - Update nginx configuration with SSL settings
 
 ### Certificate Renewal
+
+Certificates renew automatically: the `certbot-renew.timer` systemd timer runs `certbot renew` weekly, which renews any certificate within 30 days of expiry and reloads nginx.
+
+```bash
+# Check when the timer last ran and runs next
+sudo systemctl list-timers certbot-renew.timer
+sudo journalctl -u certbot-renew.service
+```
 
 Manual renewal, if needed, as ec2-user:
 
@@ -233,19 +244,10 @@ touch deployment/django_rbennettio.ini
 
 **Hard Restart:**
 
-Otherwise, perform a hard restart to pickup the new static files:
+Otherwise, perform a hard restart to pickup the new static files, as ec2-user:
 
 ```bash
-uv run uwsgi --stop /tmp/django_rbennettio.pid
-uv run uwsgi --ini deployment/django_rbennettio.ini
-```
-
-**Alternative Stop Method:**
-
-```bash
-# Find PID and kill process
-ps aux | grep uwsgi
-kill -SIGINT <PID>
+sudo systemctl restart rbennettio-uwsgi
 ```
 
 ## Monitoring and Maintenance
@@ -263,3 +265,6 @@ kill -SIGINT <PID>
 - **Environment Variables**: `/home/django/apps/rbennettio/rbennettio/settings/app.env`
 - **Database Backup Service**: `/etc/systemd/system/rbennettio-backup-database.service`
 - **Database Backup Timer**: `/etc/systemd/system/rbennettio-backup-database.timer`
+- **uWSGI Service**: `/etc/systemd/system/rbennettio-uwsgi.service`
+- **Certificate Renewal Service**: `/etc/systemd/system/certbot-renew.service`
+- **Certificate Renewal Timer**: `/etc/systemd/system/certbot-renew.timer`
