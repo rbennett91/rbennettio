@@ -62,6 +62,13 @@ runcmd:
     - systemctl enable rbennettio-backup-database.timer
     - systemctl start rbennettio-backup-database.timer
 
+    # Enable uWSGI at boot. Not started here: app.env and the venv don't exist yet (see README)
+    - systemctl enable rbennettio-uwsgi.service
+
+    # Renew SSL certificates weekly
+    - systemctl enable certbot-renew.timer
+    - systemctl start certbot-renew.timer
+
 write_files:
     - path: /etc/nginx/conf.d/rbennettio.conf
       content: |
@@ -131,6 +138,58 @@ write_files:
           OnCalendar=*-*-* 00:00:00
 
           # Run immediately if system was down during scheduled time
+          Persistent=true
+
+          [Install]
+          WantedBy=timers.target
+      owner: root:root
+      permissions: "0644"
+
+    - path: /etc/systemd/system/rbennettio-uwsgi.service
+      content: |
+          [Unit]
+          Description=uWSGI server for rbennettio
+          After=network.target
+
+          [Service]
+          Type=simple
+          User=django
+          Group=django
+          WorkingDirectory=/home/django/apps/rbennettio
+          ExecStart=/bin/sh -c 'source /home/django/apps/rbennettio/rbennettio/settings/app.env && exec /home/django/apps/rbennettio/.venv/bin/uwsgi --ini /home/django/apps/rbennettio/deployment/django_rbennettio.ini'
+          Restart=on-failure
+          RestartSec=5
+
+          # uWSGI treats SIGTERM as "reload"; SIGQUIT makes it shut down
+          KillSignal=SIGQUIT
+
+          [Install]
+          WantedBy=multi-user.target
+      owner: root:root
+      permissions: "0644"
+
+    - path: /etc/systemd/system/certbot-renew.service
+      content: |
+          [Unit]
+          Description=Renew Let's Encrypt certificates
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          Type=oneshot
+          # Only renews certificates within 30 days of expiry; reloads nginx when it does
+          ExecStart=/opt/certbot/bin/certbot renew --quiet
+      owner: root:root
+      permissions: "0644"
+
+    - path: /etc/systemd/system/certbot-renew.timer
+      content: |
+          [Unit]
+          Description=Run certbot renewal weekly
+
+          [Timer]
+          OnCalendar=weekly
+          RandomizedDelaySec=1h
           Persistent=true
 
           [Install]
