@@ -57,13 +57,13 @@
                                 <nav aria-label="Search results navigation">
                                     <ul class="pagination justify-content-end">
                                         <li class="page-item">
-                                            <a class="page-link" {% if page_obj.has_previous %}href="{{ query_params }}&page=1"{% endif %} aria-label="First">
+                                            <a class="page-link" {% if page_obj.has_previous %}href="?{{ query_params }}&page=1"{% endif %} aria-label="First">
                                                 <span aria-hidden="true">&laquo;</span>
                                             </a>
                                         </li>
                                         {% if page_obj.has_previous %}
                                         <li class="page-item">
-                                            <a class="page-link" href="{{ query_params }}&page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                            <a class="page-link" href="?{{ query_params }}&page={{ page_obj.previous_page_number }}" aria-label="Previous">
                                                 <span aria-hidden="true">{{ page_obj.previous_page_number }}</span>
                                             </a>
                                         </li>
@@ -75,13 +75,13 @@
                                         </li>
                                         {% if page_obj.has_next %}
                                         <li class="page-item">
-                                            <a class="page-link" href="{{ query_params }}&page={{ page_obj.next_page_number }}" aria-label="Next">
+                                            <a class="page-link" href="?{{ query_params }}&page={{ page_obj.next_page_number }}" aria-label="Next">
                                                 <span aria-hidden="true">{{ page_obj.next_page_number }}</span>
                                             </a>
                                         </li>
                                         {% endif %}
                                         <li class="page-item">
-                                            <a class="page-link" {% if page_obj.has_next %}href="{{ query_params }}&page={{ page_obj.paginator.num_pages }}"{% endif %} aria-label="Last">
+                                            <a class="page-link" {% if page_obj.has_next %}href="?{{ query_params }}&page={{ page_obj.paginator.num_pages }}"{% endif %} aria-label="Last">
                                                 <span aria-hidden="true">&raquo;</span>
                                             </a>
                                         </li>

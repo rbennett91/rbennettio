@@ -7,7 +7,7 @@ from racket_stringer.models import Racket
 
 class Command(BaseCommand):
     help = (
-        "Import new strings to the database by scraping an external "
+        "Import new rackets to the database by scraping an external "
         "website, https://klipperusa.com."
     )
 
