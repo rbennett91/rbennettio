@@ -24,17 +24,11 @@ class Orders(LoginRequiredMixin, FilterView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        customer = self.request.GET.get("customer", "")
-        racket = self.request.GET.get("racket", "")
-        main_string = self.request.GET.get("main_string", "")
-        cross_string = self.request.GET.get("cross_string", "")
-        due_date = self.request.GET.get("due_date", "")
-        is_complete = self.request.GET.get("is_complete", "")
-        assigned_to = self.request.GET.get("assigned_to", "")
-
-        query_params = f"?customer={customer}&racket={racket}&main_string={main_string}&cross_string={cross_string}&due_date={due_date}&is_complete={is_complete}&assigned_to={assigned_to}"
-
-        context["query_params"] = query_params
+        # carry the active filters through the pagination links. the template
+        # appends its own page number, so drop any existing one.
+        params = self.request.GET.copy()
+        params.pop("page", None)
+        context["query_params"] = params.urlencode()
         return context
 
 
@@ -101,7 +95,9 @@ class NewString(LoginRequiredMixin, CreateView):
 
 @login_required
 def search_rackets(request):
-    search = request.GET.get("search", None)
+    search = request.GET.get("search", "")
+    if not search:
+        return JsonResponse({"results": []})
 
     # select2 expects a specific response structure:
     # https://select2.org/data-sources/formats.
@@ -125,7 +121,9 @@ def search_rackets(request):
 
 @login_required
 def search_strings(request):
-    search = request.GET.get("search", None)
+    search = request.GET.get("search", "")
+    if not search:
+        return JsonResponse({"results": []})
 
     # select2 expects a specific response structure:
     # https://select2.org/data-sources/formats.
